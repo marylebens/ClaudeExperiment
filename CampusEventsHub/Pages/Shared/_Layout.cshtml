@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Campus Events Hub</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a class="navbar-brand" href="/">
+                    <span class="logo">🎓 Campus Events Hub</span>
+                </a>
+                <div class="nav-links">
+                    <a href="/">Browse Events</a>
+                    <a href="/Create">Create Event</a>
+                    <a href="/api" target="_blank">API Docs</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Campus Events Hub - Making campus life more fun! 🎉</p>
+            <p><small>Built with ASP.NET Core, Razor Pages & SQLite</small></p>
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
