@@ -1,0 +1,106 @@
+@page "{id:int}"
+@model DetailsModel
+@{
+    ViewData["Title"] = Model.Event?.Title ?? "Event Details";
+}
+
+<div class="event-details">
+    @if (Model.Event != null)
+    {
+        <div class="detail-header">
+            <a href="/" class="back-link">← Back to Events</a>
+            @if (Model.Event.IsFeatured)
+            {
+                <span class="featured-badge">✨ Featured</span>
+            }
+        </div>
+
+        <div class="detail-card">
+            <div class="event-category-large">@Model.Event.Category</div>
+
+            <h1>@Model.Event.Title</h1>
+
+            <div class="event-info">
+                <div class="info-item">
+                    <strong>📅 Date:</strong> @Model.Event.EventDate.ToString("MMMM dd, yyyy")
+                </div>
+                <div class="info-item">
+                    <strong>🕐 Time:</strong> @Model.Event.EventDate.ToString("h:mm tt")
+                </div>
+                <div class="info-item">
+                    <strong>📍 Location:</strong> @Model.Event.Location
+                </div>
+                <div class="info-item">
+                    <strong>👤 Organizer:</strong> @Model.Event.Organizer
+                </div>
+                <div class="info-item">
+                    <strong>👥 Attendees:</strong> @Model.Event.AttendeeCount / @Model.Event.MaxAttendees
+                </div>
+            </div>
+
+            <div class="description">
+                <h3>About This Event</h3>
+                <p>@Model.Event.Description</p>
+            </div>
+
+            @if (Model.Event.AttendeeCount < Model.Event.MaxAttendees || Model.Event.MaxAttendees == 0)
+            {
+                <div class="rsvp-section">
+                    <h3>RSVP to this event</h3>
+                    @if (!string.IsNullOrEmpty(Model.Message))
+                    {
+                        <div class="alert @(Model.IsSuccess ? "alert-success" : "alert-error")">
+                            @Model.Message
+                        </div>
+                    }
+                    <form method="post">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" class="form-control" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" class="form-control" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Notes (Optional)</label>
+                            <textarea id="notes" name="notes" class="form-control" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large">🎉 RSVP Now!</button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-error">
+                    This event is full. No more RSVPs accepted.
+                </div>
+            }
+
+            @if (Model.Event.RSVPs.Any())
+            {
+                <div class="attendees-section">
+                    <h3>Who's Going (@Model.Event.RSVPs.Count)</h3>
+                    <div class="attendees-list">
+                        @foreach (var rsvp in Model.Event.RSVPs.OrderByDescending(r => r.RSVPDate))
+                        {
+                            <div class="attendee-item">
+                                <div class="attendee-avatar">@rsvp.AttendeeName.First()</div>
+                                <div class="attendee-info">
+                                    <strong>@rsvp.AttendeeName</strong>
+                                    <small>RSVP'd @rsvp.RSVPDate.ToString("MMM dd")</small>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-error">
+            Event not found. <a href="/">Return to homepage</a>
+        </div>
+    }
+</div>
