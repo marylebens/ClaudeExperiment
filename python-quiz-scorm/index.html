@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Quiz - Test Your Knowledge</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Python Programming Quiz</h1>
+            <p class="subtitle">Test your Python knowledge with 25 challenging questions</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <!-- Quiz Stats -->
+        <div class="stats-container">
+            <div class="stat">
+                <span class="stat-label">Progress:</span>
+                <span class="stat-value">
+                    <span id="answered-count">0</span> / <span id="total-questions">25</span>
+                </span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Current Score:</span>
+                <span class="stat-value" id="current-score">0</span>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="quiz-container">
+            <div id="question-container"></div>
+
+            <div class="button-container">
+                <button id="prev-question" class="btn btn-secondary">← Previous</button>
+                <button id="submit-answer" class="btn btn-primary" disabled>Submit Answer</button>
+                <button id="next-question" class="btn btn-secondary">Next →</button>
+            </div>
+        </div>
+
+        <!-- Results Container -->
+        <div id="results-container" class="results-container" style="display: none;">
+            <div class="results-header">
+                <h2>Quiz Complete!</h2>
+            </div>
+
+            <div class="results-summary">
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span class="score-number" id="percentage">0</span>
+                        <span class="score-percent">%</span>
+                    </div>
+                </div>
+
+                <div class="score-details">
+                    <p class="score-text">
+                        You scored <strong><span id="final-score">0</span> out of <span id="total-score">25</span></strong>
+                    </p>
+                    <div id="result-message" class="result-message"></div>
+                </div>
+            </div>
+
+            <div id="detailed-results" class="detailed-results"></div>
+
+            <div class="button-container">
+                <button id="restart-quiz" class="btn btn-primary">Restart Quiz</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>This quiz is SCORM-compliant and will sync with your LMS gradebook</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/scorm-api.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+</html>
